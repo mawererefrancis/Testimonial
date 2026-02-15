@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, user-scalable=yes">
-  <title>UNEB Analytics · Mawerere Francis</title>
+  <title>UNEB Testimonial Generator · Top 15 Candidates</title>
 
   <!-- libraries -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -17,151 +17,105 @@
     * { margin:0; padding:0; box-sizing:border-box; }
     body {
       font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
-      background: linear-gradient(145deg, #f6f8fc 0%, #edf0f5 100%);
+      background: linear-gradient(145deg, #f0f4fa 0%, #e6ecf5 100%);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      padding: 24px 20px;
       color: #0a1e3c;
     }
 
-    /* ========== LOGIN ========== */
-    #loginBox {
+    /* main container */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
       background: white;
-      width: 90%;
-      max-width: 380px;
-      margin: auto;
-      padding: 2.2rem 1.8rem;
       border-radius: 32px;
       box-shadow: 0 20px 40px -12px rgba(0,20,50,0.25);
-      text-align: center;
-      border: 1px solid rgba(255,255,255,0.5);
-      backdrop-filter: blur(4px);
+      padding: 28px 30px;
     }
-    #loginBox h2 {
-      font-weight: 600;
-      font-size: 1.9rem;
-      margin-bottom: 1.5rem;
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
       color: #0b2d5c;
-      border-bottom: 3px solid #2d68c4;
-      display: inline-block;
-      padding-bottom: 6px;
-    }
-    #loginBox input {
-      width: 100%;
-      padding: 14px 16px;
-      margin: 10px 0;
-      border: 1px solid #cbd5e1;
-      border-radius: 60px;
-      font-size: 1rem;
-      background: #f8fafc;
-      transition: 0.2s;
-    }
-    #loginBox input:focus {
-      border-color: #1e3a8a;
-      outline: none;
-      box-shadow: 0 0 0 4px rgba(30,58,138,0.1);
-      background: white;
-    }
-    #loginBox button {
-      background: #0a2c4e;
-      color: white;
-      border: none;
-      padding: 14px 28px;
-      border-radius: 60px;
-      font-size: 1.1rem;
-      font-weight: 600;
-      width: 100%;
-      margin-top: 16px;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    #loginBox button:hover {
-      background: #143b6b;
-      transform: scale(0.98);
-      box-shadow: 0 8px 16px rgba(0,40,80,0.2);
-    }
-    #loginError { margin-top:14px; font-weight:500; color:#b91c1c; }
-
-    /* ========== MAIN APP ========== */
-    #app {
-      display: none;
-      width: 100%;
-      max-width: 1480px;
-      margin: 0 auto;
-      padding: 20px 24px;
-    }
-
-    .school-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      background: white;
-      padding: 18px 28px;
-      border-radius: 24px;
-      margin-bottom: 24px;
-      box-shadow: 0 8px 18px -8px rgba(0,20,40,0.12);
+      margin-bottom: 8px;
       border-left: 8px solid #2563eb;
+      padding-left: 20px;
     }
-    .school-name { font-size:1.8rem; font-weight:700; color:#0b2b5e; line-height:1.2; }
-    .exam-year { font-size:1.4rem; font-weight:600; color:#2563eb; background:#e6f0ff; padding:6px 18px; border-radius:60px; }
-    .uneb-subhead { text-align:center; font-size:1.2rem; font-weight:500; color:#334155; margin-top:4px; width:100%; }
 
-    .action-bar {
-      background: white;
-      padding: 16px 24px;
-      border-radius: 20px;
+    .subtitle {
+      font-size: 1.1rem;
+      color: #2c4e6b;
+      margin-bottom: 28px;
+      font-style: italic;
+    }
+
+    /* upload area */
+    .upload-card {
+      background: #f8fcff;
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 28px;
+      border: 2px dashed #9ab3d8;
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
       align-items: center;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      gap: 20px;
     }
-    .action-bar input, .action-bar button {
-      padding: 12px 20px;
-      border-radius: 40px;
-      border: 1px solid #dbe0e8;
-      font-size: 0.95rem;
-    }
-    .action-bar input { background:#f9fcff; flex:1 1 160px; }
-    .action-bar button {
+    .upload-card label {
       background: #1e3a8a;
       color: white;
-      border: none;
+      padding: 14px 28px;
+      border-radius: 60px;
       font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      cursor: pointer;
       transition: 0.15s;
-      box-shadow: 0 4px 6px rgba(0,50,100,0.1);
     }
-    .action-bar button:hover { background:#15306b; transform:translateY(-2px); }
-    .logout-btn { background:#6b2e1e !important; }
+    .upload-card label:hover {
+      background: #15306b;
+    }
+    .upload-card input[type="file"] {
+      display: none;
+    }
+    .file-name {
+      color: #1e3a5f;
+      font-weight: 500;
+      flex: 1;
+    }
 
-    /* ----- TESTIMONIAL SETTINGS PANEL ----- */
+    /* settings toggle */
     .settings-toggle {
-      background: #f0f4fa;
+      background: #eef4ff;
       border-radius: 20px;
-      padding: 8px 20px;
-      margin-bottom: 16px;
+      padding: 10px 24px;
+      margin-bottom: 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 16px;
+      gap: 20px;
+    }
+    .settings-toggle button {
+      background: #2d5a7a;
+      color: white;
+      border: none;
+      padding: 10px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
     }
     .settings-panel {
       background: white;
-      border-radius: 20px;
-      padding: 20px 24px;
-      margin-bottom: 24px;
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 28px;
       display: none;
       flex-wrap: wrap;
       gap: 20px;
       border: 1px solid #d4e0ec;
       box-shadow: 0 6px 12px rgba(0,0,0,0.02);
     }
-    .settings-panel.show { display: flex; }
+    .settings-panel.show {
+      display: flex;
+    }
     .setting-group {
       flex: 1 1 200px;
       display: flex;
@@ -182,9 +136,100 @@
       font-size: 0.9rem;
       width: 100%;
     }
-    .setting-group textarea { min-height: 60px; resize: vertical; }
+    .setting-group textarea {
+      min-height: 60px;
+      resize: vertical;
+    }
 
-    /* ----- PROGRESS BARS ----- */
+    /* candidate list */
+    .candidate-section {
+      background: white;
+      border-radius: 24px;
+      padding: 20px;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 18px -8px rgba(0,20,40,0.08);
+      border: 1px solid #e2eaf2;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .section-header h2 {
+      color: #0a2c4e;
+    }
+    .select-all {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .table-wrapper {
+      max-height: 400px;
+      overflow-y: auto;
+      border: 1px solid #d1d9e6;
+      border-radius: 16px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th {
+      background: #0a2c4e;
+      color: white;
+      padding: 12px 8px;
+      position: sticky;
+      top: 0;
+    }
+    td {
+      padding: 10px 8px;
+      border-bottom: 1px solid #d9e2ef;
+    }
+    tr:hover {
+      background: #f4f9ff;
+    }
+    .checkbox-col {
+      width: 40px;
+      text-align: center;
+    }
+
+    /* action buttons */
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+    .action-btn {
+      background: #1e3a8a;
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 60px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: 0.15s;
+      box-shadow: 0 4px 8px rgba(0,50,100,0.1);
+    }
+    .action-btn:hover {
+      background: #15306b;
+      transform: translateY(-2px);
+    }
+    .action-btn.secondary {
+      background: #0f5c4b;
+    }
+    .action-btn.tertiary {
+      background: #6b2e1e;
+    }
     .progress-container {
       width: 100%;
       background: #eef2f6;
@@ -216,127 +261,43 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* ----- CANDIDATE LIST (QUICK PRINT) ----- */
-    .candidate-list-section {
+    /* top 15 section */
+    .top15-section {
       background: white;
       border-radius: 24px;
-      padding: 20px 24px;
+      padding: 20px;
       margin-bottom: 28px;
-      box-shadow: 0 8px 18px -8px rgba(0,20,40,0.12);
+      box-shadow: 0 8px 18px -8px rgba(0,20,40,0.08);
+      border: 1px solid #e2eaf2;
+      display: none;
     }
-    .candidate-table {
+    .top15-section h2 {
+      color: #0a2c4e;
+      margin-bottom: 16px;
+    }
+    .top15-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 13px;
-      margin-top: 12px;
     }
-    .candidate-table th {
+    .top15-table th {
       background: #2563eb;
       color: white;
       padding: 10px 6px;
-      text-align: left;
     }
-    .candidate-table td {
+    .top15-table td {
       padding: 8px 6px;
       border-bottom: 1px solid #d1d9e6;
     }
-    .candidate-table tr:hover {
-      background: #f0f7ff;
-    }
-    .print-btn {
-      background: #0f5c4b;
-      color: white;
-      border: none;
-      padding: 6px 16px;
-      border-radius: 30px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .print-btn:hover {
-      background: #0a463a;
+    .top15-table tr:last-child td {
+      border-bottom: none;
     }
 
-    /* ----- PRINT CONTAINER (for individual testimonials) ----- */
-    .print-testimonial {
-      display: none;
-    }
-
-    /* ----- ANALYTICS TABLES – FULLY RESTORED WITH PERCENTAGES ----- */
-    .print-page {
-      background: white;
-      padding: 20px 22px;
-      border-radius: 24px;
-      box-shadow: 0 20px 30px -8px rgba(0,20,50,0.15);
-      margin-bottom: 28px;
-      display: flex;
-      flex-direction: column;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      margin: 16px 0;
-      border: 1px solid #b0c4ce;
-    }
-    th {
-      background: #0a2c4e;
-      color: white;
-      font-weight: 600;
-      padding: 10px 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      font-size: 12px;
-      text-align: center;
-      vertical-align: middle;
-      border: 1px solid #b0c4ce;
-    }
-    td {
-      padding: 8px 6px;
-      border: 1px solid #b0c4ce;
-      text-align: center;
-      vertical-align: middle;
-    }
-    tfoot td {
-      background: #eef4ff;
-      font-weight: 700;
-      color: #0a2c4e;
-      border: 1px solid #9ab3d8;
-    }
-    .project-row { background: #e6f0ff !important; font-weight:600; }
-    .signature-block {
-      margin-top: 24px;
-      border-top: 2px dashed #9bb0cc;
-      padding-top: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      font-size: 12px;
-      color: #1e3a5f;
-    }
-    .signature-line { font-size:13px; font-weight:500; }
-    .summary-cards {
-      display: flex;
-      gap: 24px;
-      justify-content: flex-start;
-      margin: 8px 0 0;
-    }
-    .card {
-      background: linear-gradient(135deg, #eef4ff, #e6f0fc);
-      padding: 12px 28px;
-      border-radius: 50px;
-      font-size: 1rem;
-      font-weight: 600;
-      color: #0a2c4e;
-      border: 1px solid white;
-    }
-
-    /* ========== TESTIMONIAL PAGE – ONE PAGE, PRINT OPTIMIZED ========== */
+    /* ========== TESTIMONIAL PAGE – A4 ONE PAGE ========== */
     .testimonial-page {
       width: 210mm;
       min-height: 297mm;
-      padding: 5mm 5mm 5mm;
+      padding: 6mm 6mm 6mm;
       background: white;
       font-family: 'Times New Roman', Times, serif;
       margin: 0 auto;
@@ -344,30 +305,31 @@
       display: flex;
       flex-direction: column;
       border: 4px double #1e3a5f;
-      border-radius: 8px;
+      border-radius: 10px;
+      box-shadow: 0 0 0 1px #c0d0e0;
+      background: linear-gradient(to bottom, #ffffff, #fafdff);
       page-break-inside: avoid;
-      page-break-after: avoid;
     }
     .testimonial-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 0px;
+      margin-bottom: 2px;
       background: linear-gradient(to right, #eef7ff, #ffffff);
-      padding: 4px 6px;
-      border-bottom: 2px solid #2563eb;
-      border-radius: 6px 6px 0 0;
+      padding: 4px 8px;
+      border-bottom: 3px solid #2563eb;
+      border-radius: 8px 8px 0 0;
     }
     .logo-box {
-      width: 65px;
-      height: 65px;
+      width: 70px;
+      height: 70px;
       display: flex;
       align-items: center;
       justify-content: center;
       background: white;
       border: 1px solid #aac7e0;
-      border-radius: 6px;
-      padding: 3px;
+      border-radius: 8px;
+      padding: 4px;
     }
     .logo-box img {
       max-width: 100%;
@@ -375,7 +337,7 @@
       object-fit: contain;
     }
     .logo-placeholder {
-      font-size: 8px;
+      font-size: 9px;
       color: #3a6275;
       text-align: center;
       text-transform: uppercase;
@@ -384,103 +346,102 @@
     .school-info {
       text-align: center;
       flex: 1;
-      margin: 0 4px;
+      margin: 0 6px;
     }
     .school-name-large {
-      font-size: 18px;
+      font-size: 20px;
       font-weight: bold;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 1.5px;
       color: #0b2b5e;
-      line-height: 1.1;
+      line-height: 1.2;
     }
     .school-address {
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 600;
       color: #2c4e6b;
     }
     .school-vision, .school-mission, .school-motto {
-      font-size: 8px;
+      font-size: 9px;
       font-style: italic;
       color: #2e475d;
     }
     .testimonial-date {
       text-align: right;
-      margin-top: 2px;
-      margin-bottom: 0;
-      font-size: 10px;
+      margin-top: 3px;
+      margin-bottom: 2px;
+      font-size: 11px;
       font-weight: bold;
       color: #1e3a5f;
     }
     .testimonial-title {
       text-align: center;
-      font-size: 20px;
+      font-size: 22px;
       font-weight: bold;
       text-decoration: underline;
       text-decoration-color: #2563eb;
-      text-underline-offset: 4px;
-      margin: 4px 0 6px;
+      text-underline-offset: 5px;
+      margin: 6px 0 10px;
       color: #0b2b5e;
-      letter-spacing: 1px;
+      letter-spacing: 1.2px;
     }
     .candidate-details {
       display: flex;
       justify-content: space-between;
-      font-size: 13px;
-      margin: 2px 4px 2px;
+      font-size: 14px;
+      margin: 4px 5px 2px;
       flex-wrap: nowrap;
       white-space: nowrap;
     }
     .lin-row {
-      margin: 3px 0 6px;
-      font-size: 13px;
+      margin: 5px 0 10px;
+      font-size: 14px;
       display: flex;
       justify-content: center;
       align-items: baseline;
-      width: 100%;
     }
     .lin-label {
       font-weight: bold;
-      margin-right: 5px;
-      white-space: nowrap;
+      margin-right: 8px;
       color: #0b2b5e;
     }
     .lin-dots {
-      width: 180px;
+      width: 200px;
       border-bottom: 2px dotted #1e3a5f;
-      margin-left: 4px;
-      height: 1.1em;
+      margin-left: 5px;
+      height: 1.2em;
     }
     .subject-table {
       width: 100%;
       border-collapse: collapse;
-      margin: 2px 0 6px;
+      margin: 5px 0 12px;
       border: 2px solid #1e3a5f;
-      table-layout: fixed;
     }
     .subject-table th {
       background: linear-gradient(to bottom, #2563eb, #1e3a8a);
       color: white;
       border: 1px solid #0b2b5e;
-      padding: 4px 2px;
-      font-size: 10px;
+      padding: 6px 3px;
+      font-size: 11px;
       text-transform: uppercase;
     }
     .subject-table td {
       border: 1px solid #5f7d9c;
-      padding: 3px 2px;
-      font-size: 10px;
+      padding: 5px 3px;
+      font-size: 11px;
       background-color: #fdfdfe;
     }
-    .subject-table tr:nth-child(even) td { background-color: #f4f9ff; }
+    .subject-table tr:nth-child(even) td {
+      background-color: #f4f9ff;
+    }
     .result-row {
       display: flex;
       justify-content: space-between;
-      font-size: 13px;
+      font-size: 15px;
       font-weight: bold;
-      margin: 3px 0 8px;
+      margin: 6px 0 15px;
       color: #0b2b5e;
-      padding: 4px 12px;
+      padding: 6px 16px;
       background: #eaf0fa;
       border-radius: 40px;
     }
@@ -488,130 +449,51 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      margin-top: 8px;
-      width: 100%;
+      margin-top: 10px;
     }
     .signature-inner {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      width: fit-content;
     }
     .signature-line-sign {
       border-top: 2px solid #0b2b5e;
-      width: 190px;
-      margin-bottom: 4px;
+      width: 210px;
+      margin-bottom: 5px;
     }
     .signature-name {
-      font-size: 13px;
+      font-size: 15px;
       font-weight: bold;
       text-transform: uppercase;
       letter-spacing: 0.8px;
       color: #0b2b5e;
     }
-    .signature-title, .signature-rank { font-size: 11px; }
-
-    /* ========== PRINT STYLES – ANALYTICS TABLES ONLY, TWO PAGES ========== */
-    @media print {
-      /* Hide everything except school header and report area */
-      body * {
-        visibility: hidden;
-      }
-      #schoolHeaderContainer,
-      #reportArea,
-      #schoolHeaderContainer *,
-      #reportArea * {
-        visibility: visible;
-      }
-      #schoolHeaderContainer,
-      #reportArea {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        background: white;
-      }
-      /* Hide testimonial print container */
-      .print-testimonial {
-        display: none !important;
-      }
-      /* A4 landscape with generous margins */
-      @page {
-        size: A4 landscape;
-        margin: 12mm 12mm 10mm 12mm;
-      }
-      /* Each .print-page forces a new page */
-      .print-page {
-        page-break-after: always;
-        box-shadow: none;
-        border-radius: 0;
-        padding: 5px 10px;
-        margin: 0;
-        display: flex;
-        flex-direction: column;
-        min-height: 100%;
-      }
-      .print-page:last-child {
-        page-break-after: avoid;
-      }
-      table {
-        font-size: 9pt !important;
-        margin: 8px 0;
-      }
-      th {
-        padding: 5px 2px !important;
-        font-size: 8.5pt !important;
-        background: #0a2c4e !important;
-        color: white !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      td {
-        padding: 5px 2px !important;
-      }
-      .signature-block {
-        margin-top: auto;
-        border-top: 1.5px solid #3a5e7a;
-        font-size: 9pt;
-      }
-      .summary-cards {
-        margin-top: 4px;
-      }
+    .signature-title, .signature-rank {
+      font-size: 13px;
     }
   </style>
 </head>
 <body>
 
-<div id="loginBox">
-  <h2>📊 UNEB</h2>
-  <input id="username" placeholder="Username" value="admin">
-  <input id="password" type="password" placeholder="Password" value="1234">
-  <button onclick="login()">🔐 Sign in</button>
-  <p id="loginError"></p>
-  <div style="margin-top: 12px; color: #4a6479; font-size: 0.85rem;">use admin / 1234</div>
-</div>
+<div class="container">
+  <h1>📜 UNEB Testimonial Generator</h1>
+  <div class="subtitle">Create professional, one‑page testimonials & view top 15 candidates</div>
 
-<div id="app">
-
-  <div id="schoolHeaderContainer" class="school-header"></div>
-
-  <div class="action-bar">
-    <input id="schoolName" placeholder="School name" value="MAWERERE MEMORIAL SCHOOL">
-    <input id="year" placeholder="Year" value="2025">
-    <input type="file" id="file" accept=".xlsx,.xls,.csv">
-    <button onclick="generateReport()"><span>📂</span> GENERATE REPORT</button>
-    <button onclick="printReport()"><span>🖨️</span> PRINT</button>
-    <button onclick="downloadPDF()"><span>📄</span> EXPORT PDF</button>
-    <button onclick="exportExcel()"><span>📊</span> EXCEL (2 TABLES)</button>
-    <button class="logout-btn" onclick="logout()"><span>🚪</span> LOGOUT</button>
+  <!-- Upload area -->
+  <div class="upload-card">
+    <label for="fileInput">📂 Choose Excel File</label>
+    <input type="file" id="fileInput" accept=".xlsx,.xls,.csv">
+    <span class="file-name" id="fileName">No file selected</span>
   </div>
 
+  <!-- Settings toggle -->
   <div class="settings-toggle">
-    <span style="font-weight:600;">📜 TESTIMONIAL SETTINGS</span>
-    <button onclick="toggleSettings()" style="background:#2d5a7a;">⚙️ Configure</button>
+    <span style="font-weight:600;">⚙️ School & Head Teacher Details</span>
+    <button onclick="toggleSettings()">Configure</button>
   </div>
 
-  <div id="testimonialSettings" class="settings-panel">
+  <!-- Settings panel -->
+  <div id="settingsPanel" class="settings-panel">
     <div class="setting-group">
       <label>Left Logo</label>
       <input type="file" id="logoLeft" accept="image/*">
@@ -622,11 +504,11 @@
     </div>
     <div class="setting-group">
       <label>School Name</label>
-      <input type="text" id="testSchoolName" value="RUBONGI ARMY SECONDARY SCHOOL">
+      <input type="text" id="schoolName" value="RUBONGI ARMY SECONDARY SCHOOL">
     </div>
     <div class="setting-group">
-      <label>P.O.BOX / ADDRESS</label>
-      <input type="text" id="schoolAddress" value="P.O.BOX 698 TORORO">
+      <label>Address</label>
+      <input type="text" id="address" value="P.O.BOX 698 TORORO">
     </div>
     <div class="setting-group">
       <label>Telephone 1</label>
@@ -657,379 +539,184 @@
       <input type="text" id="htName" value="ZAINA .K. NALUKENGE">
     </div>
     <div class="setting-group">
-      <label>Head Title</label>
+      <label>Title</label>
       <input type="text" id="htTitle" value="Maj.">
     </div>
     <div class="setting-group">
-      <label>Head Rank</label>
+      <label>Rank</label>
       <input type="text" id="htRank" value="HEAD TEACHER">
-    </div>
-
-    <!-- BULK GENERATION BUTTONS -->
-    <div style="flex:1 1 100%; display:flex; flex-direction:column; gap:20px;">
-      <div style="display:flex; flex-direction:column; gap:8px;">
-        <div style="display:flex; gap:16px; justify-content:flex-end; flex-wrap:wrap;">
-          <button id="generatePdfBtn" onclick="generateTestimonialPDFs()" style="background:#0f5c4b; padding:14px 32px;">
-            📦 BULK PDFs (ZIP)
-          </button>
-          <button id="generateWordBtn" onclick="generateTestimonialWordSingle()" style="background:#1e5f7a; padding:14px 32px;">
-            📄 BULK WORD (single file)
-          </button>
-        </div>
-        <div id="pdfProgressContainer" class="progress-container">
-          <div id="pdfProgressBar" class="progress-bar">0%</div>
-        </div>
-        <div id="wordProgressContainer" class="progress-container">
-          <div id="wordProgressBar" class="progress-bar">0%</div>
-        </div>
-      </div>
     </div>
   </div>
 
-  <!-- CANDIDATE LIST – QUICK PRINT -->
-  <div id="candidateListSection" class="candidate-list-section" style="display:none;">
-    <h3 style="color:#0a2c4e; margin-bottom:12px;">🖨️ Quick Print – Click to print testimonial</h3>
-    <div style="max-height:400px; overflow-y:auto; border:1px solid #d1d9e6; border-radius:12px;">
-      <table class="candidate-table">
+  <!-- Candidate list (hidden until file loaded) -->
+  <div id="candidateSection" class="candidate-section" style="display:none;">
+    <div class="section-header">
+      <h2>👥 Candidates</h2>
+      <button class="select-all" onclick="toggleSelectAll()">Select All</button>
+    </div>
+    <div class="table-wrapper">
+      <table id="candidateTable">
         <thead>
-          <tr><th>Index No</th><th>Candidate Name</th><th>Action</th></tr>
+          <tr>
+            <th class="checkbox-col"><input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAllFromHeader()"></th>
+            <th>Index No</th>
+            <th>Candidate Name</th>
+            <th>Sex</th>
+            <th>Result</th>
+          </tr>
         </thead>
         <tbody id="candidateTableBody"></tbody>
       </table>
     </div>
   </div>
 
-  <!-- HIDDEN PRINT CONTAINER (for individual testimonial prints) -->
-  <div id="printContainer" class="print-testimonial"></div>
+  <!-- Action buttons -->
+  <div class="action-bar">
+    <button class="action-btn" onclick="generateSelectedPDF()"><span>📄</span> Selected as PDF</button>
+    <button class="action-btn secondary" onclick="generateSelectedWord()"><span>📝</span> Selected as Word</button>
+    <button class="action-btn tertiary" onclick="generateAllPDFZip()"><span>📦</span> All PDFs (ZIP)</button>
+    <button class="action-btn tertiary" onclick="generateAllWordZip()"><span>📦</span> All Words (ZIP)</button>
+    <button class="action-btn" onclick="showTop15()" style="background:#8b5cf6;"><span>🏆</span> Top 15 Candidates</button>
+  </div>
 
-  <!-- REPORT AREA – ANALYTICS TABLES (WITH PERCENTAGES) -->
-  <div id="reportArea"></div>
+  <!-- Progress bars -->
+  <div id="pdfProgressContainer" class="progress-container">
+    <div id="pdfProgressBar" class="progress-bar">0%</div>
+  </div>
+  <div id="wordProgressContainer" class="progress-container">
+    <div id="wordProgressBar" class="progress-bar">0%</div>
+  </div>
+
+  <!-- Top 15 section (hidden initially) -->
+  <div id="top15Section" class="top15-section">
+    <h2>🏆 Top 15 Candidates by Grade Points</h2>
+    <div style="overflow-x: auto;">
+      <table class="top15-table" id="top15Table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Candidate Name</th>
+            <th>Sex</th>
+            <th>Subjects & Grades</th>
+            <th>Total Points</th>
+          </tr>
+        </thead>
+        <tbody id="top15TableBody"></tbody>
+      </table>
+    </div>
+  </div>
 </div>
+
+<!-- Hidden container for print preview (used for PDF generation) -->
+<div id="printContainer" style="display:none;"></div>
 
 <script>
   // ==================== GLOBAL DATA ====================
-  let subjects = {};   
-  let gender = {};    
-  let projectTotals = { PA:0, PB:0, PC:0, PD:0, PE:0, PX:0 };
-  let lastLoadedRows = null;
-  let totalCandidatesWithAchievements = 0; // for gender percentages
+  let candidates = [];
+  let settings = {};
 
-  // ==================== LOGIN / LOGOUT ====================
-  function login() {
-    if (username.value === "admin" && password.value === "1234") {
-      loginBox.style.display = "none";
-      app.style.display = "block";
-    } else {
-      loginError.innerText = "✘ Use admin / 1234";
-    }
-  }
-  function logout() {
-    app.style.display = "none";
-    loginBox.style.display = "block";
-    username.value = "admin";
-    password.value = "1234";
-    loginError.innerText = "";
-  }
+  // ==================== TOGGLE SETTINGS ====================
   function toggleSettings() {
-    document.getElementById('testimonialSettings').classList.toggle('show');
+    document.getElementById('settingsPanel').classList.toggle('show');
   }
 
-  // ==================== GENERATE REPORT – ACCURATE PROJECT COUNTS ====================
-  function generateReport() {
-    const file = document.getElementById('file').files[0];
-    if (!file) { alert('Please select the UNEB Excel annex'); return; }
+  // ==================== FILE UPLOAD ====================
+  document.getElementById('fileInput').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    document.getElementById('fileName').textContent = file.name;
 
     const reader = new FileReader();
-    reader.onload = function (e) {
-      const wb = XLSX.read(e.target.result, { type: 'array' });
+    reader.onload = function(ev) {
+      const wb = XLSX.read(ev.target.result, { type: 'array' });
       const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
-      lastLoadedRows = rows;
-
-      subjects = {};
-      gender = {};
-      projectTotals = { PA:0, PB:0, PC:0, PD:0, PE:0, PX:0 };
-      totalCandidatesWithAchievements = 0;
-
-      rows.forEach(row => {
-        const sex = String(row.Sex || '').toUpperCase().trim();
-        const project = String(row['PROJECT WORK'] || 'X').toUpperCase().trim();
-        const achievements = String(row['SUBJECT ACHIEVEMENTS'] || '').trim();
-        if (!achievements) return;
-
-        totalCandidatesWithAchievements++;
-
-        const validGrades = ['A','B','C','D','E','X'];
-        const pg = validGrades.includes(project) ? project : 'X';
-        
-        projectTotals['P' + pg]++;
-
-        achievements.split(' ').forEach(item => {
-          if (!item.includes('-')) return;
-          const [subjectRaw, gradeRaw] = item.split('-');
-          const subject = subjectRaw.toUpperCase().trim();
-          const g = validGrades.includes(gradeRaw) ? gradeRaw : 'X';
-
-          if (!subjects[subject]) {
-            subjects[subject] = { sat:0, A:0, B:0, C:0, D:0, E:0, X:0 };
-          }
-          subjects[subject].sat++;
-          subjects[subject][g]++;
-
-          if (!gender[subject]) {
-            gender[subject] = { MA:0, MB:0, MC:0, MD:0, ME:0, FA:0, FB:0, FC:0, FD:0, FE:0 };
-          }
-          if (sex === 'M' && g !== 'X') gender[subject]['M' + g]++;
-          if (sex === 'F' && g !== 'X') gender[subject]['F' + g]++;
-        });
-      });
-
-      const schoolName = document.getElementById('schoolName').value || 'SCHOOL NAME';
-      const year = document.getElementById('year').value || '';
-      document.getElementById('schoolHeaderContainer').innerHTML = `
-        <span class="school-name">${schoolName}</span>
-        <span class="exam-year">📆 ${year}</span>
-        <div class="uneb-subhead">UGANDA NATIONAL EXAMINATIONS BOARD · ANALYSIS</div>
-      `;
-
-      renderReportPages();
-      renderCandidateList();
-      document.getElementById('candidateListSection').style.display = 'block';
+      candidates = rows.map(row => ({
+        indexNo: row.IndexNo || '',
+        name: row.Candidate_Name || '',
+        sex: row.Sex || '',
+        result: row.Result || '',
+        project: row['PROJECT WORK'] || 'X',
+        achievements: row['SUBJECT ACHIEVEMENTS'] || ''
+      }));
+      renderCandidateTable();
+      document.getElementById('candidateSection').style.display = 'block';
+      // Hide top15 section when new file loaded
+      document.getElementById('top15Section').style.display = 'none';
     };
     reader.readAsArrayBuffer(file);
-  }
+  });
 
-  // ==================== BUILD SUBJECT TABLE (WITH PERCENTAGES IN TOTAL ROW) ====================
-  function buildSubjectTableHTML() {
-    let totals = { A:0, B:0, C:0, D:0, E:0 };
-    let totalSatOverall = 0;
-    let html = `<h3 style="color:#0a2c4e; border-left:6px solid #2563eb; padding-left:12px; margin-bottom:6px;">📋 TABLE 1: SUBJECT PERFORMANCE SUMMARY</h3>`;
-    html += `<table>
-      <thead>
-        <tr>
-          <th>Rank</th><th>Subject</th><th>Sat</th><th>A</th><th>%A</th><th>B</th><th>%B</th>
-          <th>C</th><th>%C</th><th>D</th><th>%D</th><th>E</th><th>%E</th><th>X</th>
-        </tr>
-      </thead>
-      <tbody>`;
-
-    let sorted = Object.keys(subjects).sort((a,b) => 
-      (subjects[b].A / subjects[b].sat) - (subjects[a].A / subjects[a].sat)
-    );
-
-    sorted.forEach((s, i) => {
-      let x = subjects[s];
-      totals.A += x.A; totals.B += x.B; totals.C += x.C; totals.D += x.D; totals.E += x.E;
-      totalSatOverall += x.sat;
-      let p = (grade) => x.sat ? ((x[grade] / x.sat) * 100).toFixed(1) : '0.0';
-
-      html += `<tr>
-        <td><strong>${i+1}</strong></td>
-        <td style="font-weight:600;">${s}</td>
-        <td>${x.sat}</td>
-        <td>${x.A}</td><td>${p('A')}%</td>
-        <td>${x.B}</td><td>${p('B')}%</td>
-        <td>${x.C}</td><td>${p('C')}%</td>
-        <td>${x.D}</td><td>${p('D')}%</td>
-        <td>${x.E}</td><td>${p('E')}%</td>
-        <td>${x.X}</td>
-      </tr>`;
-    });
-
-    // PROJECT WORK ROW – using global projectTotals (accurate)
-    html += `<tr class="project-row" style="background: #e3effa; font-weight: 600;">
-      <td></td><td>📌 PROJECT WORK</td><td></td>
-      <td>${projectTotals.PA}</td><td></td><td>${projectTotals.PB}</td><td></td>
-      <td>${projectTotals.PC}</td><td></td><td>${projectTotals.PD}</td><td></td>
-      <td>${projectTotals.PE}</td><td></td><td>${projectTotals.PX}</td>
-    </tr>`;
-
-    // TOTAL ROW – now includes percentages
-    html += `<tfoot>
-      <tr>
-        <td></td><td><strong>TOTAL (A–E)</strong></td><td></td>
-        <td>${totals.A}</td>
-        <td>${totalSatOverall ? ((totals.A / totalSatOverall) * 100).toFixed(1) : '0.0'}%</td>
-        <td>${totals.B}</td>
-        <td>${totalSatOverall ? ((totals.B / totalSatOverall) * 100).toFixed(1) : '0.0'}%</td>
-        <td>${totals.C}</td>
-        <td>${totalSatOverall ? ((totals.C / totalSatOverall) * 100).toFixed(1) : '0.0'}%</td>
-        <td>${totals.D}</td>
-        <td>${totalSatOverall ? ((totals.D / totalSatOverall) * 100).toFixed(1) : '0.0'}%</td>
-        <td>${totals.E}</td>
-        <td>${totalSatOverall ? ((totals.E / totalSatOverall) * 100).toFixed(1) : '0.0'}%</td>
-        <td></td>
-      </tr>
-    </tfoot></table>`;
-
-    // ANALYTICS CARDS
-    let totalA = totals.A, totalSat = totalSatOverall;
-    let mean = totalSat ? (totalA / totalSat * 100) : 0;
-    let comment = mean >= 40 ? '🏆 Excellent Performance' : (mean >= 25 ? '📈 Good Performance' : '📉 Needs Improvement');
-
-    html += `<div class="summary-cards">
-      <div class="card">🎓 School %A : ${mean.toFixed(1)}%</div>
-      <div class="card">${comment}</div>
-    </div>`;
-
-    return html;
-  }
-
-  // ==================== BUILD GENDER TABLE (WITH PERCENTAGES) ====================
-  function buildGenderTableHTML() {
-    let grand = { MA:0, MB:0, MC:0, MD:0, ME:0, FA:0, FB:0, FC:0, FD:0, FE:0 };
-
-    let html = `<h3 style="color:#0a2c4e; border-left:6px solid #2563eb; padding-left:12px; margin-bottom:6px;">⚥ TABLE 2: GENDER DISTRIBUTION BY SUBJECT</h3>`;
-    html += `<table>
-      <thead>
-        <tr>
-          <th>Subject</th><th>MA</th><th>MB</th><th>MC</th><th>MD</th><th>ME</th>
-          <th>FA</th><th>FB</th><th>FC</th><th>FD</th><th>FE</th>
-        </tr>
-      </thead>
-      <tbody>`;
-
-    Object.keys(gender).sort().forEach(s => {
-      let g = gender[s];
-      Object.keys(grand).forEach(k => grand[k] += g[k] || 0);
-      html += `<tr>
-        <td style="font-weight:600;">${s}</td>
-        <td>${g.MA || 0}</td><td>${g.MB || 0}</td><td>${g.MC || 0}</td><td>${g.MD || 0}</td><td>${g.ME || 0}</td>
-        <td>${g.FA || 0}</td><td>${g.FB || 0}</td><td>${g.FC || 0}</td><td>${g.FD || 0}</td><td>${g.FE || 0}</td>
-      </tr>`;
-    });
-
-    // TOTAL ROW
-    html += `<tfoot>
-      <tr>
-        <td><strong>TOTAL</strong></td>
-        <td>${grand.MA}</td><td>${grand.MB}</td><td>${grand.MC}</td><td>${grand.MD}</td><td>${grand.ME}</td>
-        <td>${grand.FA}</td><td>${grand.FB}</td><td>${grand.FC}</td><td>${grand.FD}</td><td>${grand.FE}</td>
-      </tr>`;
-
-    // PERCENTAGE ROW (relative to total candidates with achievements)
-    if (totalCandidatesWithAchievements > 0) {
-      html += `<tr style="background: #f0f5fa; font-weight:600;">
-        <td><strong>% (of candidates)</strong></td>
-        <td>${((grand.MA / totalCandidatesWithAchievements) * 100).toFixed(1)}%</td>
-        <td>${((grand.MB / totalCandidatesWithAchievements) * 100).toFixed(1)}%</td>
-        <td>${((grand.MC / totalCandidatesWithAchievements) * 100).toFixed(1)}%</td>
-        <td>${((grand.MD / totalCandidatesWithAchievements) * 100).toFixed(1)}%</td>
-        <td>${((grand.ME / totalCandidatesWithAchievements) * 100).toFixed(1)}%</td>
-        <td>${((grand.FA / totalCandidatesWithAchievements) * 100).toFixed(1)}%</td>
-        <td>${((grand.FB / totalCandidatesWithAchievements) * 100).toFixed(1)}%</td>
-        <td>${((grand.FC / totalCandidatesWithAchievements) * 100).toFixed(1)}%</td>
-        <td>${((grand.FD / totalCandidatesWithAchievements) * 100).toFixed(1)}%</td>
-        <td>${((grand.FE / totalCandidatesWithAchievements) * 100).toFixed(1)}%</td>
-      </tr>`;
-    }
-
-    html += `</tfoot></table>`;
-    return html;
-  }
-
-  // ==================== SIGNATURE BLOCK ====================
-  function buildSignatureBlock() {
-    return `<div class="signature-block">
-      <div class="signature-line">
-        <span style="font-weight:700;">Signature:</span> ___________________________________<br>
-        <span style="font-size:12px; color:#2d4968;">Mawerere Francis · In charge Students Data</span>
-      </div>
-      <div class="signature-contact">
-        📞 0788222315 &nbsp; ✉️ mawererefrancis@gmail.com
-      </div>
-    </div>`;
-  }
-
-  // ==================== RENDER TWO PAGES (ANALYTICS) ====================
-  function renderReportPages() {
-    let html = `<div class="print-page">${buildSubjectTableHTML()}${buildSignatureBlock()}</div>`;
-    html += `<div class="print-page">${buildGenderTableHTML()}${buildSignatureBlock()}</div>`;
-    document.getElementById('reportArea').innerHTML = html;
-  }
-
-  // ==================== PRINT – ANALYTICS TABLES ONLY, TWO PAGES ====================
-  function printReport() {
-    window.print();
-  }
-
-  // ==================== PDF / EXCEL ====================
-  function downloadPDF() {
-    const element = document.getElementById('reportArea');
-    element.classList.add('pdf-export-mode');
-    html2pdf().set({ 
-      margin:[8,10,5,10], 
-      filename:'UNEB_ANALYSIS_MAWERERE.pdf', 
-      image:{type:'jpeg',quality:0.95}, 
-      html2canvas:{scale:0.58,letterRendering:true,useCORS:true}, 
-      jsPDF:{unit:'mm',format:'a4',orientation:'landscape'} 
-    }).from(element).save().then(() => element.classList.remove('pdf-export-mode'));
-  }
-  function exportExcel() {
-    const wb = XLSX.utils.book_new();
-    const subjectTable = document.querySelector('#reportArea .print-page:first-child table');
-    if (subjectTable) { 
-      const ws = XLSX.utils.table_to_sheet(subjectTable); 
-      XLSX.utils.sheet_add_aoa(ws, [['SUBJECT ACHIEVEMENT SUMMARY']], { origin:'A1' }); 
-      XLSX.utils.book_append_sheet(wb, ws, 'Subject Summary'); 
-    }
-    const genderTable = document.querySelector('#reportArea .print-page:last-child table');
-    if (genderTable) { 
-      const ws = XLSX.utils.table_to_sheet(genderTable); 
-      XLSX.utils.sheet_add_aoa(ws, [['GENDER DISTRIBUTION']], { origin:'A1' }); 
-      XLSX.utils.book_append_sheet(wb, ws, 'Gender Summary'); 
-    }
-    const school = document.getElementById('schoolName').value || 'SCHOOL'; 
-    const year = document.getElementById('year').value || '';
-    XLSX.writeFile(wb, `UNEB_${school.replace(/\s/g,'_')}_${year||'report'}.xlsx`);
-  }
-
-  // ==================== CANDIDATE LIST (QUICK PRINT) ====================
-  function renderCandidateList() {
-    if (!lastLoadedRows) return;
+  // ==================== RENDER CANDIDATE TABLE ====================
+  function renderCandidateTable() {
     const tbody = document.getElementById('candidateTableBody');
     tbody.innerHTML = '';
-    lastLoadedRows.forEach(row => {
+    candidates.forEach((c, idx) => {
       const tr = document.createElement('tr');
       tr.innerHTML = `
-        <td>${row.IndexNo || ''}</td>
-        <td>${row.Candidate_Name || ''}</td>
-        <td><button class="print-btn" onclick="printSingleTestimonial('${escapeString(row.IndexNo || '')}', '${escapeString(row.Candidate_Name || '')}', '${escapeString(row.Result || '')}', '${escapeString(row['PROJECT WORK'] || 'X')}', '${escapeString(row['SUBJECT ACHIEVEMENTS'] || '')}')">🖨️ Print</button></td>
+        <td class="checkbox-col"><input type="checkbox" class="candidate-check" data-index="${idx}"></td>
+        <td>${c.indexNo}</td>
+        <td>${c.name}</td>
+        <td>${c.sex}</td>
+        <td>${c.result}</td>
       `;
       tbody.appendChild(tr);
     });
+    document.getElementById('selectAllCheckbox').checked = false;
   }
 
-  function escapeString(str) {
-    return str.replace(/'/g, "\\'");
+  // ==================== SELECT ALL LOGIC ====================
+  function toggleSelectAll() {
+    const checkboxes = document.querySelectorAll('.candidate-check');
+    const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+    checkboxes.forEach(cb => cb.checked = !allChecked);
+    document.getElementById('selectAllCheckbox').checked = !allChecked;
+  }
+  function toggleSelectAllFromHeader() {
+    const checked = document.getElementById('selectAllCheckbox').checked;
+    document.querySelectorAll('.candidate-check').forEach(cb => cb.checked = checked);
   }
 
-  // ==================== PRINT SINGLE TESTIMONIAL ====================
-  async function printSingleTestimonial(indexNo, candidateName, resultOverall, projectGrade, achievements) {
-    const settings = {
-      schoolName: document.getElementById('testSchoolName').value || 'RUBONGI ARMY SECONDARY SCHOOL',
-      address: document.getElementById('schoolAddress').value || 'P.O.BOX 698 TORORO',
-      tel1: document.getElementById('tel1').value || '0782651148',
-      tel2: document.getElementById('tel2').value || '0788222315',
-      website: document.getElementById('website').value || 'www.rubongiarmy.sc.ug',
-      vision: document.getElementById('vision').value || 'To produce a morally upright and self reliant future generation.',
-      mission: document.getElementById('mission').value || 'To provide affordable quality education to our community',
-      motto: document.getElementById('motto').value || 'Discipline, Excellence, Service',
-      htName: document.getElementById('htName').value || 'ZAINA .K. NALUKENGE',
-      htTitle: document.getElementById('htTitle').value || 'Maj.',
-      htRank: document.getElementById('htRank').value || 'HEAD TEACHER'
+  // ==================== GET SELECTED CANDIDATE INDICES ====================
+  function getSelectedIndices() {
+    const indices = [];
+    document.querySelectorAll('.candidate-check:checked').forEach(cb => {
+      indices.push(parseInt(cb.dataset.index));
+    });
+    return indices;
+  }
+
+  // ==================== BUILD SETTINGS OBJECT ====================
+  function getSettings() {
+    return {
+      schoolName: document.getElementById('schoolName').value,
+      address: document.getElementById('address').value,
+      tel1: document.getElementById('tel1').value,
+      tel2: document.getElementById('tel2').value,
+      website: document.getElementById('website').value,
+      vision: document.getElementById('vision').value,
+      mission: document.getElementById('mission').value,
+      motto: document.getElementById('motto').value,
+      htName: document.getElementById('htName').value,
+      htTitle: document.getElementById('htTitle').value,
+      htRank: document.getElementById('htRank').value
     };
+  }
 
-    const logoLeftFile = document.getElementById('logoLeft').files[0];
-    const logoRightFile = document.getElementById('logoRight').files[0];
-    let logoLeftData = null, logoRightData = null;
-    if (logoLeftFile) logoLeftData = await readFileAsDataURL(logoLeftFile);
-    if (logoRightFile) logoRightData = await readFileAsDataURL(logoRightFile);
+  // ==================== READ LOGO FILES ====================
+  async function readLogos() {
+    const leftFile = document.getElementById('logoLeft').files[0];
+    const rightFile = document.getElementById('logoRight').files[0];
+    let leftData = null, rightData = null;
+    if (leftFile) leftData = await readFileAsDataURL(leftFile);
+    if (rightFile) rightData = await readFileAsDataURL(rightFile);
+    return { leftData, rightData };
+  }
 
-    const currentDate = new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'2-digit', year:'numeric' });
-
+  // ==================== GENERATE TESTIMONIAL HTML ====================
+  function buildTestimonialHTML(candidate, settings, logos, currentDate) {
     const subjectsList = [];
-    if (achievements) {
-      achievements.split(' ').forEach(item => {
+    if (candidate.achievements) {
+      candidate.achievements.split(' ').forEach(item => {
         if (item.includes('-')) {
           let [sub, grad] = item.split('-');
           subjectsList.push([sub.trim(), grad.trim()]);
@@ -1037,10 +724,10 @@
       });
     }
 
-    const testimonialHTML = `
-      <div class="testimonial-page" style="margin:0 auto; width:210mm;">
+    return `
+      <div class="testimonial-page">
         <div class="testimonial-header">
-          <div class="logo-box">${logoLeftData ? `<img src="${logoLeftData}" alt="Logo">` : '<span class="logo-placeholder">SCHOOL<br>LOGO</span>'}</div>
+          <div class="logo-box">${logos.leftData ? `<img src="${logos.leftData}" alt="Logo">` : '<span class="logo-placeholder">SCHOOL<br>LOGO</span>'}</div>
           <div class="school-info">
             <div class="school-name-large">${settings.schoolName}</div>
             <div class="school-address">${settings.address}  TEL: ${settings.tel1} / ${settings.tel2}</div>
@@ -1049,13 +736,13 @@
             <div class="school-mission">MISSION: <em>${settings.mission}</em></div>
             <div class="school-motto">MOTTO: <em>${settings.motto}</em></div>
           </div>
-          <div class="logo-box">${logoRightData ? `<img src="${logoRightData}" alt="Logo">` : '<span class="logo-placeholder">SCHOOL<br>LOGO</span>'}</div>
+          <div class="logo-box">${logos.rightData ? `<img src="${logos.rightData}" alt="Logo">` : '<span class="logo-placeholder">SCHOOL<br>LOGO</span>'}</div>
         </div>
         <div class="testimonial-date"><strong>DATE:</strong> ${currentDate}</div>
         <div class="testimonial-title">NLSC TESTIMONIAL 2026</div>
         <div class="candidate-details">
-          <span><strong>NAME:</strong> ${candidateName}</span>
-          <span><strong>INDEX NO:</strong> ${indexNo}</span>
+          <span><strong>NAME:</strong> ${candidate.name}</span>
+          <span><strong>INDEX NO:</strong> ${candidate.indexNo}</span>
         </div>
         <div class="lin-row">
           <span class="lin-label"><strong>LIN:</strong></span>
@@ -1070,8 +757,8 @@
           </tbody>
         </table>
         <div class="result-row">
-          <span><strong>RESULT:</strong> ${resultOverall}</span>
-          <span><strong>PROJECT WORK:</strong> ${projectGrade}</span>
+          <span><strong>RESULT:</strong> ${candidate.result}</span>
+          <span><strong>PROJECT WORK:</strong> ${candidate.project}</span>
         </div>
         <div class="signature-wrapper">
           <div class="signature-inner">
@@ -1083,11 +770,30 @@
         </div>
       </div>
     `;
+  }
 
-    const printContainer = document.getElementById('printContainer');
-    printContainer.innerHTML = testimonialHTML;
+  // ==================== GENERATE SELECTED AS PDF ====================
+  async function generateSelectedPDF() {
+    const indices = getSelectedIndices();
+    if (indices.length === 0) { alert('Select at least one candidate.'); return; }
+    if (indices.length === 1) {
+      await generateSinglePDF(candidates[indices[0]]);
+    } else {
+      await generateBulkPDF(indices);
+    }
+  }
 
-    const images = printContainer.querySelectorAll('img');
+  async function generateSinglePDF(candidate) {
+    const settings = getSettings();
+    const logos = await readLogos();
+    const currentDate = new Date().toLocaleDateString('en-GB');
+    const html = buildTestimonialHTML(candidate, settings, logos, currentDate);
+
+    const container = document.createElement('div');
+    container.innerHTML = html;
+    document.body.appendChild(container);
+
+    const images = container.querySelectorAll('img');
     await Promise.all(Array.from(images).map(img => {
       if (img.complete) return Promise.resolve();
       return Promise.race([
@@ -1096,199 +802,129 @@
       ]);
     }));
 
-    window.print();
+    html2pdf().set({
+      margin: [8,8,8,8],
+      filename: `${sanitizeFileName(candidate.name)}.pdf`,
+      image: { type: 'jpeg', quality: 0.95 },
+      html2canvas: { scale: 2.0, letterRendering: true, useCORS: true },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    }).from(container).save();
+
+    document.body.removeChild(container);
   }
 
-  // ==================== BULK PDF GENERATION ====================
-  async function generateTestimonialPDFs() {
-    if (!lastLoadedRows || lastLoadedRows.length === 0) {
-      alert('Please generate the report first');
-      return;
-    }
-
-    const pdfBtn = document.getElementById('generatePdfBtn');
-    const wordBtn = document.getElementById('generateWordBtn');
-    pdfBtn.disabled = true; wordBtn.disabled = true;
-    pdfBtn.innerHTML = '<span class="spinner"></span> GENERATING PDFs...';
-
-    const progressContainer = document.getElementById('pdfProgressContainer');
-    const progressBar = document.getElementById('pdfProgressBar');
-    progressContainer.style.display = 'block';
-    progressBar.style.width = '0%'; progressBar.innerText = '0%';
-
-    const logoLeftFile = document.getElementById('logoLeft').files[0];
-    const logoRightFile = document.getElementById('logoRight').files[0];
-    let logoLeftData = null, logoRightData = null;
-    if (logoLeftFile) logoLeftData = await readFileAsDataURL(logoLeftFile);
-    if (logoRightFile) logoRightData = await readFileAsDataURL(logoRightFile);
-
-    const settings = {
-      schoolName: document.getElementById('testSchoolName').value || 'RUBONGI ARMY SECONDARY SCHOOL',
-      address: document.getElementById('schoolAddress').value || 'P.O.BOX 698 TORORO',
-      tel1: document.getElementById('tel1').value || '0782651148',
-      tel2: document.getElementById('tel2').value || '0788222315',
-      website: document.getElementById('website').value || 'www.rubongiarmy.sc.ug',
-      vision: document.getElementById('vision').value || 'To produce a morally upright and self reliant future generation.',
-      mission: document.getElementById('mission').value || 'To provide affordable quality education to our community',
-      motto: document.getElementById('motto').value || 'Discipline, Excellence, Service',
-      htName: document.getElementById('htName').value || 'ZAINA .K. NALUKENGE',
-      htTitle: document.getElementById('htTitle').value || 'Maj.',
-      htRank: document.getElementById('htRank').value || 'HEAD TEACHER'
-    };
-
-    const currentDate = new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'2-digit', year:'numeric' });
+  async function generateBulkPDF(indices) {
+    const settings = getSettings();
+    const logos = await readLogos();
+    const currentDate = new Date().toLocaleDateString('en-GB');
 
     const zip = new JSZip();
     const folder = zip.folder('PDF_Testimonials');
-    const total = lastLoadedRows.length;
-    const batchSize = 5;
+    const total = indices.length;
     let processed = 0;
 
-    for (let i = 0; i < total; i += batchSize) {
-      const batch = lastLoadedRows.slice(i, i + batchSize);
-      for (const row of batch) {
-        const candidateName = row.Candidate_Name || 'Unknown';
-        const indexNo = row.IndexNo || '';
-        const resultOverall = row.Result || '';
-        const projectGrade = row['PROJECT WORK'] || 'X';
-        const achievements = String(row['SUBJECT ACHIEVEMENTS'] || '').trim();
+    showProgress('pdf', total);
 
-        const subjectsList = [];
-        if (achievements) {
-          achievements.split(' ').forEach(item => {
-            if (item.includes('-')) {
-              let [sub, grad] = item.split('-');
-              subjectsList.push([sub.trim(), grad.trim()]);
-            }
-          });
-        }
+    for (let idx of indices) {
+      const candidate = candidates[idx];
+      const html = buildTestimonialHTML(candidate, settings, logos, currentDate);
+      const container = document.createElement('div');
+      container.innerHTML = html;
+      document.body.appendChild(container);
 
-        const testimonialHTML = `
-          <div class="testimonial-page">
-            <div class="testimonial-header">
-              <div class="logo-box">${logoLeftData ? `<img src="${logoLeftData}" alt="Logo">` : '<span class="logo-placeholder">SCHOOL<br>LOGO</span>'}</div>
-              <div class="school-info">
-                <div class="school-name-large">${settings.schoolName}</div>
-                <div class="school-address">${settings.address}  TEL: ${settings.tel1} / ${settings.tel2}</div>
-                <div class="school-address">${settings.website}</div>
-                <div class="school-vision">VISION: <em>${settings.vision}</em></div>
-                <div class="school-mission">MISSION: <em>${settings.mission}</em></div>
-                <div class="school-motto">MOTTO: <em>${settings.motto}</em></div>
-              </div>
-              <div class="logo-box">${logoRightData ? `<img src="${logoRightData}" alt="Logo">` : '<span class="logo-placeholder">SCHOOL<br>LOGO</span>'}</div>
-            </div>
-            <div class="testimonial-date"><strong>DATE:</strong> ${currentDate}</div>
-            <div class="testimonial-title">NLSC TESTIMONIAL 2026</div>
-            <div class="candidate-details">
-              <span><strong>NAME:</strong> ${candidateName}</span>
-              <span><strong>INDEX NO:</strong> ${indexNo}</span>
-            </div>
-            <div class="lin-row">
-              <span class="lin-label"><strong>LIN:</strong></span>
-              <span class="lin-dots"></span>
-            </div>
-            <table class="subject-table">
-              <thead><tr><th>S/NO</th><th>SUBJECT</th><th>SUBJECT ACHIEVEMENT</th></tr></thead>
-              <tbody>
-                ${subjectsList.length > 0 
-                  ? subjectsList.map(([sub, grade], idx) => `<tr><td>${idx+1}</td><td>${sub}</td><td style="font-weight:bold; text-align:center;">${grade}</td></tr>`).join('')
-                  : `<tr><td colspan="3" style="text-align:center; font-style:italic;">No subjects recorded</td></tr>`}
-              </tbody>
-            </table>
-            <div class="result-row">
-              <span><strong>RESULT:</strong> ${resultOverall}</span>
-              <span><strong>PROJECT WORK:</strong> ${projectGrade}</span>
-            </div>
-            <div class="signature-wrapper">
-              <div class="signature-inner">
-                <div class="signature-line-sign"></div>
-                <div class="signature-name">${settings.htName}</div>
-                <div class="signature-title">${settings.htTitle}</div>
-                <div class="signature-rank">${settings.htRank}</div>
-              </div>
-            </div>
-          </div>
-        `;
+      const images = container.querySelectorAll('img');
+      await Promise.all(Array.from(images).map(img => {
+        if (img.complete) return Promise.resolve();
+        return Promise.race([
+          new Promise(resolve => { img.onload = resolve; img.onerror = resolve; }),
+          new Promise(resolve => setTimeout(resolve, 2000))
+        ]);
+      }));
 
-        const container = document.createElement('div');
-        container.innerHTML = testimonialHTML;
-        document.body.appendChild(container);
+      try {
+        const pdfBlob = await html2pdf().set({
+          margin: [8,8,8,8],
+          filename: `${candidate.name}.pdf`,
+          image: { type: 'jpeg', quality: 0.95 },
+          html2canvas: { scale: 1.8, letterRendering: true, useCORS: true, logging: false },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        }).from(container).output('blob');
 
-        const images = container.querySelectorAll('img');
-        await Promise.all(Array.from(images).map(img => {
-          if (img.complete) return Promise.resolve();
-          return Promise.race([
-            new Promise(resolve => { img.onload = resolve; img.onerror = resolve; }),
-            new Promise(resolve => setTimeout(resolve, 2000))
-          ]);
-        }));
-
-        try {
-          const pdfBlob = await html2pdf().set({
-            margin: [8,8,8,8],
-            filename: `${candidateName}.pdf`,
-            image: { type: 'jpeg', quality: 0.95 },
-            html2canvas: { scale: 1.8, letterRendering: true, useCORS: true, logging: false },
-            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-          }).from(container).output('blob');
-
-          folder.file(`${sanitizeFileName(candidateName)}.pdf`, pdfBlob);
-        } catch (err) {
-          console.error(`PDF failed for ${candidateName}:`, err);
-        }
-
-        document.body.removeChild(container);
-        processed++;
-        const percent = Math.round((processed / total) * 100);
-        progressBar.style.width = percent + '%';
-        progressBar.innerText = percent + '%';
-        if (processed % 3 === 0) await new Promise(resolve => setTimeout(resolve, 10));
+        folder.file(`${sanitizeFileName(candidate.name)}.pdf`, pdfBlob);
+      } catch (err) {
+        console.error(err);
       }
-      await new Promise(resolve => setTimeout(resolve, 20));
+
+      document.body.removeChild(container);
+      processed++;
+      updateProgress('pdf', processed, total);
+      if (processed % 3 === 0) await new Promise(resolve => setTimeout(resolve, 10));
     }
 
     const zipBlob = await zip.generateAsync({ type: 'blob' });
-    saveAs(zipBlob, `PDF_Testimonials_${settings.schoolName.replace(/\s/g,'_')}_${Date.now()}.zip`);
-
-    pdfBtn.disabled = false; wordBtn.disabled = false;
-    pdfBtn.innerHTML = '📦 BULK PDFs (ZIP)';
-    progressContainer.style.display = 'none';
+    saveAs(zipBlob, `PDF_Testimonials_${Date.now()}.zip`);
+    hideProgress('pdf');
   }
 
-  // ==================== FAST WORD GENERATION – SINGLE DOCUMENT ====================
-  async function generateTestimonialWordSingle() {
-    if (!lastLoadedRows || lastLoadedRows.length === 0) {
-      alert('Please generate the report first');
-      return;
+  // ==================== GENERATE SELECTED AS WORD ====================
+  async function generateSelectedWord() {
+    const indices = getSelectedIndices();
+    if (indices.length === 0) { alert('Select at least one candidate.'); return; }
+    if (indices.length === 1) {
+      await generateSingleWord(candidates[indices[0]]);
+    } else {
+      await generateBulkWord(indices);
+    }
+  }
+
+  async function generateSingleWord(candidate) {
+    const settings = getSettings();
+    const currentDate = new Date().toLocaleDateString('en-GB');
+    const doc = await buildWordDoc([candidate], settings, currentDate);
+    const blob = await docx.Packer.toBlob(doc);
+    saveAs(blob, `${sanitizeFileName(candidate.name)}.docx`);
+  }
+
+  async function generateBulkWord(indices) {
+    const settings = getSettings();
+    const currentDate = new Date().toLocaleDateString('en-GB');
+    const zip = new JSZip();
+    const folder = zip.folder('Word_Testimonials');
+    const total = indices.length;
+    let processed = 0;
+
+    showProgress('word', total);
+
+    for (let idx of indices) {
+      const candidate = candidates[idx];
+      const doc = await buildWordDoc([candidate], settings, currentDate);
+      const blob = await docx.Packer.toBlob(doc);
+      folder.file(`${sanitizeFileName(candidate.name)}.docx`, blob);
+      processed++;
+      updateProgress('word', processed, total);
+      if (processed % 5 === 0) await new Promise(resolve => setTimeout(resolve, 5));
     }
 
-    const wordBtn = document.getElementById('generateWordBtn');
-    const pdfBtn = document.getElementById('generatePdfBtn');
-    wordBtn.disabled = true; pdfBtn.disabled = true;
-    wordBtn.innerHTML = '<span class="spinner"></span> GENERATING WORD...';
+    const zipBlob = await zip.generateAsync({ type: 'blob' });
+    saveAs(zipBlob, `Word_Testimonials_${Date.now()}.zip`);
+    hideProgress('word');
+  }
 
-    const progressContainer = document.getElementById('wordProgressContainer');
-    const progressBar = document.getElementById('wordProgressBar');
-    progressContainer.style.display = 'block';
-    progressBar.style.width = '0%'; progressBar.innerText = '0%';
+  // ==================== GENERATE ALL PDF ZIP ====================
+  async function generateAllPDFZip() {
+    const indices = candidates.map((_, i) => i);
+    await generateBulkPDF(indices);
+  }
 
-    const settings = {
-      schoolName: document.getElementById('testSchoolName').value || 'RUBONGI ARMY SECONDARY SCHOOL',
-      address: document.getElementById('schoolAddress').value || 'P.O.BOX 698 TORORO',
-      tel1: document.getElementById('tel1').value || '0782651148',
-      tel2: document.getElementById('tel2').value || '0788222315',
-      website: document.getElementById('website').value || 'www.rubongiarmy.sc.ug',
-      vision: document.getElementById('vision').value || 'To produce a morally upright and self reliant future generation.',
-      mission: document.getElementById('mission').value || 'To provide affordable quality education to our community',
-      motto: document.getElementById('motto').value || 'Discipline, Excellence, Service',
-      htName: document.getElementById('htName').value || 'ZAINA .K. NALUKENGE',
-      htTitle: document.getElementById('htTitle').value || 'Maj.',
-      htRank: document.getElementById('htRank').value || 'HEAD TEACHER'
-    };
+  // ==================== GENERATE ALL WORD ZIP ====================
+  async function generateAllWordZip() {
+    const indices = candidates.map((_, i) => i);
+    await generateBulkWord(indices);
+  }
 
-    const currentDate = new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'2-digit', year:'numeric' });
-
-    const { Document, Packer, Paragraph, Table, TableRow, TableCell, Border, WidthType, AlignmentType, PageBreak } = docx;
+  // ==================== WORD DOC BUILDER ====================
+  async function buildWordDoc(candidateList, settings, currentDate) {
+    const { Document, Paragraph, Table, TableRow, TableCell, Border, WidthType, AlignmentType } = docx;
     const BorderStyle = docx.BorderStyle;
     const allBorders = {
       top: { style: BorderStyle.SINGLE, size: 1, color: '000000' },
@@ -1298,19 +934,11 @@
     };
 
     const children = [];
-    const total = lastLoadedRows.length;
 
-    for (let i = 0; i < total; i++) {
-      const row = lastLoadedRows[i];
-      const candidateName = row.Candidate_Name || 'Unknown';
-      const indexNo = row.IndexNo || '';
-      const resultOverall = row.Result || '';
-      const projectGrade = row['PROJECT WORK'] || 'X';
-      const achievements = String(row['SUBJECT ACHIEVEMENTS'] || '').trim();
-
+    for (let candidate of candidateList) {
       const subjectsList = [];
-      if (achievements) {
-        achievements.split(' ').forEach(item => {
+      if (candidate.achievements) {
+        candidate.achievements.split(' ').forEach(item => {
           if (item.includes('-')) {
             let [sub, grad] = item.split('-');
             subjectsList.push([sub.trim(), grad.trim()]);
@@ -1327,7 +955,7 @@
         new Paragraph({ text: `MOTTO: ${settings.motto}`, alignment: AlignmentType.CENTER }),
         new Paragraph({ text: `DATE: ${currentDate}`, alignment: AlignmentType.RIGHT }),
         new Paragraph({ text: 'NLSC TESTIMONIAL 2026', heading: 'Heading2', alignment: AlignmentType.CENTER, underline: { type: 'single' } }),
-        new Paragraph({ text: `NAME: ${candidateName}     INDEX NO: ${indexNo}` }),
+        new Paragraph({ text: `NAME: ${candidate.name}     INDEX NO: ${candidate.indexNo}` }),
         new Paragraph({ text: 'LIN: __________________________________________________________________' }),
         new Paragraph('')
       );
@@ -1363,28 +991,84 @@
       children.push(
         new Table({ rows: tableRows, width: { size: 100, type: WidthType.PERCENTAGE } }),
         new Paragraph(''),
-        new Paragraph({ text: `RESULT: ${resultOverall}     PROJECT WORK: ${projectGrade}`, alignment: AlignmentType.BOTH }),
+        new Paragraph({ text: `RESULT: ${candidate.result}     PROJECT WORK: ${candidate.project}`, alignment: AlignmentType.BOTH }),
         new Paragraph(''),
         new Paragraph({ text: settings.htName, alignment: AlignmentType.RIGHT, bold: true }),
         new Paragraph({ text: settings.htTitle, alignment: AlignmentType.RIGHT }),
         new Paragraph({ text: settings.htRank, alignment: AlignmentType.RIGHT })
       );
-
-      if (i < total - 1) children.push(new Paragraph({ children: [new PageBreak()] }));
-
-      const percent = Math.round(((i+1) / total) * 100);
-      progressBar.style.width = percent + '%';
-      progressBar.innerText = percent + '%';
-      if (i % 10 === 0) await new Promise(resolve => setTimeout(resolve, 5));
     }
 
-    const doc = new Document({ sections: [{ properties: {}, children }] });
-    const blob = await Packer.toBlob(doc);
-    saveAs(blob, `Testimonials_${settings.schoolName.replace(/\s/g,'_')}_${Date.now()}.docx`);
+    return new Document({ sections: [{ properties: {}, children }] });
+  }
 
-    wordBtn.disabled = false; pdfBtn.disabled = false;
-    wordBtn.innerHTML = '📄 BULK WORD (single file)';
-    progressContainer.style.display = 'none';
+  // ==================== TOP 15 CANDIDATES ====================
+  function showTop15() {
+    if (candidates.length === 0) {
+      alert('Please upload an Excel file first.');
+      return;
+    }
+
+    // Compute total points for each candidate
+    const gradePoints = { 'A':5, 'B':4, 'C':3, 'D':2, 'E':1 };
+    const scored = candidates.map((c, idx) => {
+      let total = 0;
+      let subjectsDisplay = '';
+      if (c.achievements) {
+        const pairs = [];
+        c.achievements.split(' ').forEach(item => {
+          if (item.includes('-')) {
+            let [sub, grade] = item.split('-');
+            grade = grade.trim();
+            pairs.push(`${sub}-${grade}`);
+            total += gradePoints[grade] || 0;
+          }
+        });
+        subjectsDisplay = pairs.join(', ');
+      }
+      return { ...c, totalPoints: total, subjectsDisplay, originalIndex: idx };
+    });
+
+    // Sort by total points descending, then alphabetically by name
+    scored.sort((a, b) => {
+      if (a.totalPoints !== b.totalPoints) return b.totalPoints - a.totalPoints;
+      return a.name.localeCompare(b.name);
+    });
+
+    const top15 = scored.slice(0, 15);
+    const tbody = document.getElementById('top15TableBody');
+    tbody.innerHTML = '';
+    top15.forEach((c, idx) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><strong>${idx+1}</strong></td>
+        <td>${c.name}</td>
+        <td>${c.sex}</td>
+        <td style="max-width:400px; white-space:normal;">${c.subjectsDisplay}</td>
+        <td><strong>${c.totalPoints}</strong></td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    document.getElementById('top15Section').style.display = 'block';
+  }
+
+  // ==================== PROGRESS HELPERS ====================
+  function showProgress(type, total) {
+    const cont = document.getElementById(type + 'ProgressContainer');
+    const bar = document.getElementById(type + 'ProgressBar');
+    cont.style.display = 'block';
+    bar.style.width = '0%';
+    bar.innerText = '0%';
+  }
+  function updateProgress(type, processed, total) {
+    const bar = document.getElementById(type + 'ProgressBar');
+    const percent = Math.round((processed / total) * 100);
+    bar.style.width = percent + '%';
+    bar.innerText = percent + '%';
+  }
+  function hideProgress(type) {
+    document.getElementById(type + 'ProgressContainer').style.display = 'none';
   }
 
   // ==================== HELPER FUNCTIONS ====================
@@ -1401,12 +1085,16 @@
     return name.replace(/[\\/*?:"<>|]/g, '_').trim();
   }
 
-  // ==================== GLOBAL ACCESS ====================
+  // ==================== EXPOSE GLOBALLY ====================
   window.toggleSettings = toggleSettings;
-  window.generateTestimonialPDFs = generateTestimonialPDFs;
-  window.generateTestimonialWordSingle = generateTestimonialWordSingle;
-  window.printSingleTestimonial = printSingleTestimonial;
-  window.logout = logout;
+  window.toggleSelectAll = toggleSelectAll;
+  window.toggleSelectAllFromHeader = toggleSelectAllFromHeader;
+  window.generateSelectedPDF = generateSelectedPDF;
+  window.generateSelectedWord = generateSelectedWord;
+  window.generateAllPDFZip = generateAllPDFZip;
+  window.generateAllWordZip = generateAllWordZip;
+  window.showTop15 = showTop15;
 </script>
+
 </body>
 </html>
